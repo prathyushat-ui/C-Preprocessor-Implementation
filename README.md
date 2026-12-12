@@ -28,7 +28,7 @@ inclusion, and macro replacement.
 Header file gets open through stream/file pointer FILE *fph. and further logic copies line by line from header file to .i file.
 cmnt_rmvl.c:
  
-               This function is implemented to for comment removal . This Function has single argument i.e, char pointer(char *s) that hold address of string fetched from source file and this function searches and replaces single line comments(//) & multiline comments(/*  */) with spaces.
+   This function is implemented to for comment removal . This Function has single argument i.e, char pointer(char *s) that hold address of string fetched from source file and this function searches and replaces single line comments(//) & multiline comments(/*  */) with spaces.
  
   macro_wo_arg.c:
                 This is macro replacement function without arguments (object -like macros) , this function extracts macro name and body from macro definition statements(#define x 100) in source file  and stores them in char arrays named mn[] and mb[] in a structure name as mac .
@@ -38,9 +38,10 @@ cmnt_rmvl.c:
  
   pre_main.c:
                  The preprocessor main function, handles all events like opening source file , creating .i file and , calls  functions when required . It takes file name through command line arguements and uses some flags like hdr( to continuously monitor int main , cuz after main we don't include header file , then no need to call hdr_incl )and h,w,mw ( these flags helps to avoid copying hdr inclusion statement(#include <stdio.h> into .i file , similar functionality for remaining flags also) ,f (this flags helps to avoid replacing macros in "" ,and to replace only outside that  double quotes " ". Remaining logic replaces macros. In this  Single linked list has been used for while macro substitution logic.
+  
   pre_hdr.h:
  
-            This preprocessor header file contains required , header files for code implementation(stdio.h,stdlib.h and string.h ..) , structure declarations for macro replacement handler( mac ,   mac_ar)  and all the above functions declarations .
+   This preprocessor header file contains required , header files for code implementation(stdio.h,stdlib.h and string.h ..) , structure declarations for macro replacement handler( mac ,   mac_ar)  and all the above functions declarations .
  
 5. Compilation and Execution
  
